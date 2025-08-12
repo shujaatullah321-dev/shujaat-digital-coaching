@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shujaat Digital Coaching</title>
+  <!-- Link to our stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+  <!-- Calendly widget CSS -->
+  <link rel="stylesheet" href="https://assets.calendly.com/assets/external/widget.css" />
+  <!-- EmailJS library -->
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@2.4.0/dist/email.min.js"></script>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="brand">Shujaat Digital Coaching</div>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#video">Video</a></li>
+      <li><a href="#signup">Sign&nbsp;Up</a></li>
+      <li><a href="#login">Login</a></li>
+      <li><a href="#book">Book&nbsp;Call</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="section hero">
+    <div class="hero-content">
+      <h1>Scale Your Social Media Marketing & Cold Calling Business</h1>
+      <p>
+        Join our coaching program designed specifically for ambitious Social Media Marketers and Cold Callers ready to level up.
+      </p>
+      <a class="cta" href="#signup">Get Started</a>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section id="features" class="section features">
+    <h2 class="section-title">Why Choose Us?</h2>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <h3>Expert Coaching</h3>
+        <p>Learn proven strategies from industry professionals who have scaled multiple marketing agencies and cold‑calling operations.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Proven Systems</h3>
+        <p>Leverage our frameworks and automation to streamline your outreach, generate more leads and close more deals.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Community Support</h3>
+        <p>Connect with a like‑minded community, share wins and challenges, and grow together.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Actionable Resources</h3>
+        <p>Access templates, scripts and checklists that save you time and help you execute like a pro.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Video Section -->
+  <section id="video" class="section video">
+    <h2 class="section-title">See How We Help Businesses Scale</h2>
+    <div class="video-wrapper">
+      <!-- Replace VIDEO_ID with your YouTube ID when ready -->
+      <iframe width="560" height="315" src="https://www.youtube.com/embed/VIDEO_ID" title="Coaching Overview Video" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+  </section>
+
+  <!-- Sign Up Section -->
+  <section id="signup" class="section auth-section">
+    <h2 class="section-title">Join the Program</h2>
+    <form id="signupForm" class="auth-form">
+      <input type="text" id="signupName" placeholder="Your Name" required />
+      <input type="email" id="signupEmail" placeholder="Email Address" required />
+      <input type="password" id="signupPassword" placeholder="Password" required />
+      <button type="submit">Sign Up</button>
+      <p id="signupMsg" class="auth-msg"></p>
+    </form>
+  </section>
+
+  <!-- Login Section -->
+  <section id="login" class="section auth-section">
+    <h2 class="section-title">Existing Member Login</h2>
+    <form id="loginForm" class="auth-form">
+      <input type="email" id="loginEmail" placeholder="Email Address" required />
+      <input type="password" id="loginPassword" placeholder="Password" required />
+      <button type="submit">Login</button>
+      <p id="loginMsg" class="auth-msg"></p>
+    </form>
+  </section>
+
+  <!-- Book Call Section -->
+  <section id="book" class="section book-section">
+    <h2 class="section-title">Book a Free Strategy Call</h2>
+    <p>Ready to take the next step? Schedule a call with our team.</p>
+    <div class="calendly-inline-widget" data-url="https://calendly.com/your-calendly-link" style="min-width:320px;height:630px;"></div>
+  </section>
+
+  <footer class="footer">
+    <p>&copy; 2025 Shujaat Digital Coaching. All rights reserved.</p>
+  </footer>
+
+  <!-- Calendly script -->
+  <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
+  <!-- Our custom script -->
+  <script src="script.js"></script>
+</body>
+</html>
