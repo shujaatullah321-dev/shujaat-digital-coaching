@@ -1,8 +1,8 @@
 // Initialize EmailJS once the page is ready. Replace with your public key.
 document.addEventListener('DOMContentLoaded', function () {
-  // Replace this with your own EmailJS public key.  See: https://dashboard.emailjs.com/admin/account
-  // Example: emailjs.init('SYlgS9e9uxGs1BfT');
-  emailjs.init('YOUR_PUBLIC_KEY');
+  // Initialize EmailJS with your public key.  See: https://dashboard.emailjs.com/admin/account
+  // We use the same EmailJS account that powers the Halal CRM, so this key is safe to expose here.
+  emailjs.init('SYlgS9e9uxGs1BfT');
 
   // Local storage helpers
   function getUsers() {
@@ -11,15 +11,28 @@ document.addEventListener('DOMContentLoaded', function () {
   function setUsers(users) {
     localStorage.setItem('coachingUsers', JSON.stringify(users));
   }
-  // Send captured lead to your inbox via EmailJS.  You'll need to set up a
-  // service and template in your EmailJS dashboard and replace the IDs below.
+  // Send captured lead to your inbox via EmailJS.  This uses the existing
+  // "Contact Us" template in your EmailJS account to deliver sign‑up details
+  // directly to shujaatullah321@gmail.com.  No additional templates are
+  // required because the subscription tier only allows two templates.
   function sendLeadEmail(name, email) {
-    // Set these identifiers from your EmailJS account
-    const serviceId = 'YOUR_SERVICE_ID';
-    const templateId = 'YOUR_TEMPLATE_ID';
+    const serviceId = 'service_dzgaiqf';
+    const templateId = 'template_fkx2yow';
     const params = {
-      user_name: name,
-      user_email: email
+      // These variables correspond to the placeholders defined in your
+      // "Contact Us" template. They populate the email content and
+      // headers appropriately.  In addition to the lead's details, we
+      // explicitly set the destination email so every signup is sent
+      // straight to the owner of this coaching program.
+      name: name,
+      email: email,
+      // Send the notification to your own inbox.  The `to_email` variable
+      // must exist in your EmailJS template settings.  See the EmailJS docs
+      // for guidance on adding dynamic variables to the recipient field.
+      to_email: 'shujaatullah321@gmail.com',
+      title: 'New Signup',
+      message: 'A new user has signed up for the coaching program.',
+      time: new Date().toLocaleString()
     };
     return emailjs.send(serviceId, templateId, params);
   }
